@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Первые шаги с ботом</title>
+<meta name="description" content="Первые шаги с личным ИИ-помощником в Telegram: открыть бота, познакомиться, отправить голосовое и понять строчку с лимитом.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Onest:wght@400;500;600;700&family=Tektur:wdth,wght@75..100,500..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E8ECF1; --card:#FFFFFF; --ink:#11141D; --muted:#586074; --line:#CDD4DE;
+  --sticker:#FFD23F; --me:#DDF7CC; --me-ink:#13261A; --btn:#11141D; --btn-ink:#FFFFFF; --r:14px; color-scheme:light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0E1117; --card:#171B24; --ink:#ECEFF5; --muted:#9BA4B6; --line:#2A3142; --me:#23402C; --me-ink:#E3F5E6; --btn:#FFD23F; --btn-ink:#11141D}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Onest",system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding-left:20px;padding-right:20px}
+h1{margin:0;font-family:"Tektur",system-ui,sans-serif;text-transform:uppercase;line-height:.98;font-size:clamp(44px,8vw,84px);font-weight:850;font-stretch:75%}
+h2{margin:0 0 6px;font-size:18px;font-weight:700;line-height:1.3}
+p{margin:0 0 .6em}
+a{color:inherit;text-decoration-color:var(--sticker);text-decoration-thickness:3px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sticker);outline-offset:3px;border-radius:8px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:18px}
+.top a.back{font-weight:600;font-size:15px}
+.eyebrow{display:inline-block;font:600 13px/1 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--sticker);color:#11141D;padding:8px 10px;border-radius:6px;margin-bottom:22px;transform:rotate(-1.5deg)}
+header{padding-top:24px;padding-bottom:36px}
+.lead{font-size:clamp(18px,2vw,21px);margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;background:var(--btn);color:var(--btn-ink);
+  font-weight:700;text-decoration:none;transition:transform .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+@media (prefers-reduced-motion: reduce){.btn{transition:none}.btn:hover{transform:none}}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:12px}
+.steps>li{counter-increment:s;position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 18px 70px}
+.steps>li::before{content:counter(s);position:absolute;left:18px;top:16px;width:36px;height:36px;border-radius:8px;background:var(--sticker);color:#11141D;
+  display:grid;place-items:center;font:800 18px "Tektur",sans-serif}
+.steps>li p:last-child{margin-bottom:0}
+.prompt{background:var(--me);color:var(--me-ink);border-radius:16px 16px 4px 16px;padding:12px 14px;margin-top:10px}
+.prompt p{margin:0}
+.copy{display:inline-block;margin-top:6px;padding:6px 0;background:none;border:0;color:inherit;cursor:pointer;
+  font:600 13px "IBM Plex Mono",monospace;text-decoration:underline;text-underline-offset:3px;opacity:.75}
+.copy:hover{opacity:1}
+.copy.done{opacity:1;text-decoration:none}
+.foot{display:inline-block;margin-top:6px;padding:4px 8px;border-radius:6px;background:var(--bg);border:1px dashed var(--muted);font:500 13px/1.6 "IBM Plex Mono",monospace;color:var(--muted)}
+.next{margin-top:28px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px;border-radius:var(--r);background:var(--btn);color:var(--btn-ink);text-decoration:none}
+.next b{font:800 26px/1.05 "Tektur",sans-serif;font-stretch:78%;text-transform:uppercase}
+.next small{display:block;margin-top:6px;font-size:15px;opacity:.85}
+.next span.arrow{font-size:28px}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:24px;padding-bottom:44px;color:var(--muted);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 22px}
+@media (max-width:520px){body{font-size:16px}.wrap{padding-left:16px;padding-right:16px}.steps>li{padding-left:64px}}
+</style>
+</head>
+<body>
+
+<div class="top wrap">
+  <a class="back" href="../">← Полная инструкция</a>
+</div>
+
+<header class="wrap">
+  <span class="eyebrow">Для Никиты · 5 минут</span>
+  <h1>Первые шаги с ботом</h1>
+  <p class="lead">Пять шагов, чтобы познакомиться с помощником и проверить, что всё работает.</p>
+  <div class="cta"><a class="btn" href="https://t.me/nikita_persolan_bro_bot">Открыть бота →</a></div>
+</header>
+
+<main class="wrap">
+  <ol class="steps">
+    <li><h2>Открой бота</h2><p>Кнопка выше откроет чат с ботом в Telegram. Если чат пустой, нажми «Старт».</p></li>
+    <li><h2>Познакомься</h2><p>Бот задаст несколько вопросов о тебе и о магазине. Отвечай как удобно, можно голосом.</p>
+      <div class="prompt"><p>Привет! Давай знакомиться</p><button class="copy" type="button">Скопировать</button></div></li>
+    <li><h2>Отправь первое голосовое</h2><p>Зажми микрофон и скажи, например:</p>
+      <div class="prompt"><p>Что у меня в календаре на завтра? И напомни через 3 минуты выпить воды</p><button class="copy" type="button">Скопировать</button></div>
+      <p>Бот ответит текстом, а через 3 минуты пришлёт напоминание.</p></li>
+    <li><h2>Посмотри на строчку под ответом</h2><p>Там остаток лимита ChatGPT, например <span class="foot">💬 5ч 96% · ⏱ 3h 12m | лимит 88% · ⏱ 5d 18h</span></p><p>Что значат цифры, рассказано в <a href="../#limits">полной инструкции</a>.</p></li>
+    <li><h2>Запомни два правила</h2><p>Одна задача в одном сообщении, потом жди ответа. Если бот молчит больше 2 минут, напиши Стасу: <b>@stazis</b>.</p></li>
+  </ol>
+
+  <a class="next" href="../"><span><b>Полная инструкция</b><small>Google, напоминания, сайты, лимиты и примеры для магазина</small></span><span class="arrow">→</span></a>
+</main>
+
+<footer class="wrap">
+  <span>Бот: <a href="https://t.me/nikita_persolan_bro_bot">@nikita_persolan_bro_bot</a></span>
+  <span>Администратор: Стас, @stazis</span>
+</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.parentElement.querySelector('p').textContent.replace(/ /g,' ').trim();
+    var ok=function(){b.textContent='Скопировано ✓';b.classList.add('done');setTimeout(function(){b.textContent='Скопировать';b.classList.remove('done')},1600)};
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){})}
+  });
+});
+</script>
+</body>
+</html>
