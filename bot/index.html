@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Первые шаги с ботом</title>
-<meta name="description" content="Первые шаги с личным ИИ-помощником в Telegram: открыть бота, познакомиться, отправить голосовое и понять строчку с лимитом.">
+<title>Первые шаги с Бро</title>
+<meta name="description" content="Первые шаги с Бро, личным ИИ-помощником в Telegram: открыть бота, познакомиться, отправить голосовое, понять строчку с лимитом и рассказать о себе.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,7 +35,6 @@ header{padding-top:24px;padding-bottom:36px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;background:var(--btn);color:var(--btn-ink);
   font-weight:700;text-decoration:none;transition:transform .15s ease}
 .btn:hover{transform:translateY(-2px)}
-.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 @media (prefers-reduced-motion: reduce){.btn{transition:none}.btn:hover{transform:none}}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:12px}
@@ -43,13 +42,14 @@ header{padding-top:24px;padding-bottom:36px}
 .steps>li::before{content:counter(s);position:absolute;left:18px;top:16px;width:36px;height:36px;border-radius:8px;background:var(--sticker);color:#11141D;
   display:grid;place-items:center;font:800 18px "Tektur",sans-serif}
 .steps>li p:last-child{margin-bottom:0}
-.prompt{background:var(--me);color:var(--me-ink);border-radius:16px 16px 4px 16px;padding:12px 14px;margin-top:10px}
+.prompt{background:var(--me);color:var(--me-ink);border-radius:16px 16px 4px 16px;padding:12px 14px;margin-top:10px;margin-bottom:10px}
 .prompt p{margin:0}
 .copy{display:inline-block;margin-top:6px;padding:6px 0;background:none;border:0;color:inherit;cursor:pointer;
   font:600 13px "IBM Plex Mono",monospace;text-decoration:underline;text-underline-offset:3px;opacity:.75}
 .copy:hover{opacity:1}
 .copy.done{opacity:1;text-decoration:none}
-.foot{display:inline-block;margin-top:6px;padding:4px 8px;border-radius:6px;background:var(--bg);border:1px dashed var(--muted);font:500 13px/1.6 "IBM Plex Mono",monospace;color:var(--muted)}
+.foot{display:inline-block;margin:4px 0 10px;padding:6px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font:500 13px/1.6 "IBM Plex Mono",monospace;color:var(--muted)}
+.foot .sep{display:block;white-space:nowrap;overflow:hidden;letter-spacing:-.02em}
 .next{margin-top:28px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px;border-radius:var(--r);background:var(--btn);color:var(--btn-ink);text-decoration:none}
 .next b{font:800 26px/1.05 "Tektur",sans-serif;font-stretch:78%;text-transform:uppercase}
 .next small{display:block;margin-top:6px;font-size:15px;opacity:.85}
@@ -65,30 +65,33 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:24px;padding
 </div>
 
 <header class="wrap">
-  <span class="eyebrow">Для Никиты · 5 минут</span>
-  <h1>Первые шаги с ботом</h1>
-  <p class="lead">Пять шагов, чтобы познакомиться с помощником и проверить, что всё работает.</p>
+  <span class="eyebrow">Для Никиты</span>
+  <h1>Первые шаги с Бро</h1>
+  <p class="lead">Бро, твой личный помощник в Telegram. Шесть шагов, чтобы познакомиться с ним и проверить, что всё работает.</p>
   <div class="cta"><a class="btn" href="https://t.me/nikita_persolan_bro_bot">Открыть бота →</a></div>
 </header>
 
 <main class="wrap">
   <ol class="steps">
-    <li><h2>Открой бота</h2><p>Кнопка выше откроет чат с ботом в Telegram. Если чат пустой, нажми «Старт».</p></li>
-    <li><h2>Познакомься</h2><p>Бот задаст несколько вопросов о тебе и о магазине. Отвечай как удобно, можно голосом.</p>
+    <li><h2>Открой бота</h2><p>Кнопка выше откроет чат с Бро в Telegram. Если чат пустой, нажми «Старт».</p></li>
+    <li><h2>Познакомься</h2><p>Бро задаст несколько вопросов: как тебя звать, чем занимаешься, с чем помогать. Отвечай как удобно, можно голосом.</p>
       <div class="prompt"><p>Привет! Давай знакомиться</p><button class="copy" type="button">Скопировать</button></div></li>
     <li><h2>Отправь первое голосовое</h2><p>Зажми микрофон и скажи, например:</p>
       <div class="prompt"><p>Что у меня в календаре на завтра? И напомни через 3 минуты выпить воды</p><button class="copy" type="button">Скопировать</button></div>
-      <p>Бот ответит текстом, а через 3 минуты пришлёт напоминание.</p></li>
-    <li><h2>Посмотри на строчку под ответом</h2><p>Там остаток лимита ChatGPT, например <span class="foot">💬 5ч 96% · ⏱ 3h 12m | лимит 88% · ⏱ 5d 18h</span></p><p>Что значат цифры, рассказано в <a href="../#limits">полной инструкции</a>.</p></li>
-    <li><h2>Запомни два правила</h2><p>Одна задача в одном сообщении, потом жди ответа. Если бот молчит больше 2 минут, напиши Стасу: <b>@stazis</b>.</p></li>
+      <p>Бро ответит текстом, а через 3 минуты пришлёт напоминание.</p></li>
+    <li><h2>Посмотри на строчку под ответом</h2><p>Там остаток недельного лимита твоей подписки ChatGPT Pro и время до его обновления:</p>
+      <span class="foot"><span class="sep">─────────────────</span>💬 лимит 72% · ⏱ 5d 18h</span>
+      <p>Подробнее в разделе <a href="../#limits">«Строчка под ответом»</a>.</p></li>
+    <li><h2>Расскажи о себе подробнее</h2><p>Чем больше Бро знает о тебе и твоём деле, тем точнее ответы. Готовые вопросы и порядок есть в разделе <a href="../#unpack">«Распаковка личности»</a>.</p></li>
+    <li><h2>Запомни два правила</h2><p>Одна задача в одном сообщении, потом жди ответа. Если Бро молчит больше 2 минут, напиши Стасу: <a href="https://t.me/stavzzz">@stavzzz</a>.</p></li>
   </ol>
 
-  <a class="next" href="../"><span><b>Полная инструкция</b><small>Google, напоминания, сайты, лимиты и примеры для магазина</small></span><span class="arrow">→</span></a>
+  <a class="next" href="../"><span><b>Полная инструкция</b><small>Распаковка личности, Google, напоминания, сайты, лимит и примеры</small></span><span class="arrow">→</span></a>
 </main>
 
 <footer class="wrap">
   <span>Бот: <a href="https://t.me/nikita_persolan_bro_bot">@nikita_persolan_bro_bot</a></span>
-  <span>Администратор: Стас, @stazis</span>
+  <span>Администратор: Стас, <a href="https://t.me/stavzzz">@stavzzz</a></span>
 </footer>
 
 <script>
